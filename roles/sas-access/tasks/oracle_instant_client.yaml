@@ -1,0 +1,64 @@
+---
+- name: Set facts for instant client
+  set_fact:
+    oic_zip: "{{ V4PD_INSTANT_CLIENT_URL | basename }}"
+  tags:
+    - install
+
+- name: Create a data-access directory if it does not exist
+  file:
+    state: directory
+    path: "{{ V4PD_SAS_ACCESS_PATH }}"
+    owner: jumpuser
+    group: jumpuser
+    mode: '0777'
+  tags:
+    - install
+
+- name: Download Oracle Instant Client
+  get_url:
+    url: "{{ V4PD_INSTANT_CLIENT_URL }}"
+    dest: "{{ tmpdir.path }}"
+  tags:
+    - install
+
+- name: Unzip Instant Client
+  unarchive:
+    src: "{{ tmpdir.path }}/{{ oic_zip }}"
+    dest: "{{ V4PD_SAS_ACCESS_PATH }}"
+  tags:
+    - install
+
+- name: Locate instant client path
+  find:
+    paths: "{{ V4PD_SAS_ACCESS_PATH }}"
+    patterns: "instantclient_.*"
+    use_regex: true
+    file_type: directory
+  register: oic_dir
+  tags:
+    - install
+
+
+- name: Rename folder
+  shell: 
+    cmd: mv "{{ oic_dir.files[0].path }}" "{{ V4PD_SAS_ACCESS_PATH }}"/instantclient/
+  tags:
+    - install
+
+- name: Creating data-access folder in site-config
+  file:
+    state: directory
+    path: "{{ BASE_DIR }}/{{ CLUSTER_NAME }}/{{ NAMESPACE }}/site-config/data-access"
+    mode: '0777'
+  register: data_access_dir
+  tags:
+    - install
+
+### DEBUG PLAY
+- name: Debug tasks
+  debug:
+    msg:  "Output from above task is {{ data_access_dir.path }}"
+  tags:
+    - debug
+### DEBUG PLAY

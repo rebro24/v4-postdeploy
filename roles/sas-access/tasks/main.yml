@@ -1,0 +1,16 @@
+---
+- name: Load config file
+  include_vars:
+    file: "{{ CONFIG }}"
+  when: CONFIG is defined
+  tags:
+    - install
+
+
+- name: Include Oracle Instant Client
+  include_tasks:
+    file: oracle_instant_client.yaml
+  when:
+    - V4PD_INSTANT_CLIENT_URL is defined
+  tags:
+    - sas-access

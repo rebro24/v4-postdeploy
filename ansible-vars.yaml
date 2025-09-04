@@ -1,0 +1,13 @@
+# Viya 4 deployment directory
+BASE_DIR: /viya-share/cc1/viya4-deployment/public/
+CLUSTER_NAME: cc1-aks
+NAMESPACE: cc1-sandbox
+
+# Path to install SAS/ACCESS drivers 
+V4PD_CFG_RWX_FILESTORE_ENDPOINT: 192.168.2.4
+V4PD_SAS_ACCESS_PATH: /viya-share/cc1-sandbox/data/data-access/
+
+# Oracle Instant Client
+## An archive file is expected here. If using a local file, format as file:///<dir>/<name-of-file>.zip
+#V4PD_INSTANT_CLIENT_URL: https://download.oracle.com/otn_software/linux/instantclient/2112000/instantclient-basic-linux.x64-21.12.0.0.0dbru.zip
+V4PD_INSTANT_CLIENT_URL: file:///home/jumpuser/v4-postdeploy/assets/instantclient-basic-linux.x64-21.12.0.0.0dbru.zip
